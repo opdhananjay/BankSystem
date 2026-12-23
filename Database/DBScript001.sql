@@ -191,6 +191,119 @@ CREATE TABLE AccountOpeningRequests (
 
 
 
+--
+-- 2nd Session DJ Starts 
+-- 
+
+
+-- Transactions - Store Transaction Information 
+-- 
+
+CREATE Table Transactions (
+	TransactionId BIGINT IDENTITY(1,1) PRIMARY KEY,
+	TransactionReference UNIQUEIDENTIFIER NOT NULL
+        CONSTRAINT DF_Transactions_Reference
+        DEFAULT (NEWID()),
+	TransactionType VARCHAR(20) NOT NULL,
+	Amount DECIMAL(19,2) NOT NULL,
+	Status VARCHAR(20) NOT NULL CONSTRAINT DF_Transactions_Status DEFAULT ('Pending'),
+	InitiatedByUserId INT NOT NULL,
+	CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Transactions_CreatedAt DEFAULT (SYSUTCDATETIME()),
+	CONSTRAINT UQ_Transactions_Reference UNIQUE (TransactionReference),
+	CONSTRAINT FK_Transactions_Users FOREIGN KEY (InitiatedByUserId) REFERENCES Users(UserId),
+	CONSTRAINT CK_Transactions_Type CHECK (TransactionType IN ('DEPOSIT','WITHDRAWAL','TRANSFER')),
+	CONSTRAINT CK_Transactions_Amount CHECK (Amount > 0),
+	CONSTRAINT CK_Transactions_Status CHECK (STATUS IN ('Active','Inactive'))
+)
+
+
+
+--
+-- Transfer Table - Store Sender and Receiver Transaction Information 
+--
+
+CREATE TABLE Transfers (
+	TransferId BIGINT IDENTITY(1,1) PRIMARY KEY,
+	TransactionId BIGINT NOT NULL,
+	FromAccountId BIGINT NOT NULL,
+	ToAccountId BIGINT NOT NULL,
+	CONSTRAINT UQ_Transfers_TransactionId UNIQUE (TransactionId),
+	CONSTRAINT FK_Transfers_Transactions FOREIGN KEY (TransactionId) REFERENCES Transactions(TransactionId),
+	CONSTRAINT FK_Transfers_FromAccount FOREIGN KEY (FromAccountId) REFERENCES BankAccounts(AccountId),
+	CONSTRAINT FK_Transfers_ToAccount FOREIGN KEY (ToAccountId) REFERENCES BankAccounts(AccountId),
+	CONSTRAINT CK_Transfers_FromToAccount CHECK (FromAccountId <> ToAccountId)
+)
+
+
+--
+--  Account Ledger - Store Debit and Credit entries for each transaction
+--
+
+CREATE TABLE AccountLedger (
+	LedgerId BIGINT IDENTITY(1,1) PRIMARY KEY,
+	TransactionId BIGINT NOT NULL,
+	AccountId BIGINT NOT NULL,
+	EntryType VARCHAR(10) NOT NULL,
+	Amount DECIMAL(19,2) NOT NULL,
+	CreatedAt DATETIME2 NOT NULL
+        CONSTRAINT DF_AccountLedger_CreatedAt
+        DEFAULT (SYSUTCDATETIME()),
+
+    CONSTRAINT FK_AccountLedger_Transactions
+        FOREIGN KEY (TransactionId)
+        REFERENCES Transactions(TransactionId),
+
+    CONSTRAINT FK_AccountLedger_BankAccounts
+        FOREIGN KEY (AccountId)
+        REFERENCES BankAccounts(AccountId)
+)
+
+
+
+--
+--
+--
+
+use BankingSystemDB
+SELECT * FROM Banks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,7 +1,14 @@
+using AppTwo.Data.Interfaces;
+using AppTwo.Data.Repository;
+using AppTwo.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IBankRepository, BankRepository>();
+builder.Services.AddScoped<IBankService, BankService>();
 
 var app = builder.Build();
 
