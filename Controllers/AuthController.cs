@@ -8,7 +8,6 @@ namespace AppTwo.Controllers
         
         public async Task<IActionResult> Login()
         {
-
             return View();
         }
 
