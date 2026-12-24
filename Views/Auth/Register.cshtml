@@ -1,0 +1,373 @@
+﻿@model dynamic;
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Customer Registration";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Registration - Banking System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .register-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e8edf3;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: #eaf1ff;
+            color: #2458b8;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            color: #172b4d;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .brand p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 7px;
+                color: #334155;
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+        .form-control {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        textarea.form-control {
+            height: 75px;
+            padding: 12px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: #2458b8;
+            box-shadow: 0 0 0 3px rgba(36, 88, 184, 0.10);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2458b8;
+            margin: 22px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        .register-button {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 7px;
+            background: #2458b8;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+            .register-button:hover {
+                background: #194795;
+            }
+
+            .register-button:disabled {
+                opacity: 0.65;
+                cursor: not-allowed;
+            }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #dc2626;
+        }
+
+        .success-message {
+            color: #15803d;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+            .login-link a {
+                color: #2458b8;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="register-wrapper">
+
+        <div class="register-card">
+
+            <div class="brand">
+                <div class="brand-icon">B</div>
+                <h2>Create Customer Account</h2>
+                <p>Register to access Banking Management System</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="section-title">Personal Information</div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                           class="form-control"
+                           placeholder="Enter your full name"
+                           maxlength="150" required />
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               class="form-control"
+                               placeholder="Enter email"
+                               maxlength="150" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile"
+                               class="form-control"
+                               placeholder="Enter mobile"
+                               maxlength="15" required />
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address"
+                              class="form-control"
+                              placeholder="Enter your address"
+                              maxlength="300"></textarea>
+                </div>
+
+                <div class="section-title">Login Credentials</div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username"
+                           class="form-control"
+                           placeholder="Choose a username"
+                           maxlength="50" required />
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                               class="form-control"
+                               placeholder="Create password"
+                               autocomplete="new-password"
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               class="form-control"
+                               placeholder="Confirm password"
+                               autocomplete="new-password"
+                               required />
+                    </div>
+
+                </div>
+
+                <button type="submit" id="registerButton"
+                        class="register-button">
+                    Create Account
+                </button>
+
+                <p id="message" class="message" role="alert"
+                   aria-live="polite"></p>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="/Auth/Login">Sign In</a>
+            </div>
+
+        </div>
+
+        <div class="footer-text">
+            © 2026 Banking Management System. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("registerForm")
+            .addEventListener("submit", async function (e) {
+
+                e.preventDefault();
+                await handleRegistration();
+
+            });
+
+        async function handleRegistration() {
+
+            const button = document.getElementById("registerButton");
+            const message = document.getElementById("message");
+
+            const payload = {
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                mobile: document.getElementById("mobile").value.trim(),
+                address: document.getElementById("address").value.trim(),
+                username: document.getElementById("username").value.trim(),
+                password: document.getElementById("password").value,
+                confirmPassword: document.getElementById("confirmPassword").value
+            };
+
+            message.textContent = "";
+            message.className = "message";
+
+            if (payload.password !== payload.confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                message.classList.add("error-message");
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Creating Account...";
+
+            try {
+
+                const response = await fetch("/Auth/Register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    message.textContent = result.message || "Registration successful.";
+                    message.classList.add("success-message");
+
+                    document.getElementById("registerForm").reset();
+
+                }
+                else {
+                    message.textContent = result.message || "Registration failed.";
+                    message.classList.add("error-message");
+                }
+
+            }
+            catch (error) {
+
+                console.error("Registration error:", error);
+
+                message.textContent = "Unable to connect to the server.";
+                message.classList.add("error-message");
+
+            }
+            finally {
+                button.disabled = false;
+                button.textContent = "Create Account";
+            }
+        }
+    </script>
+
+</body>
+</html>
