@@ -46,7 +46,7 @@ namespace AppTwo.Data.Interfaces
             
             if(dtLogin == null || dtLogin.Rows.Count == 0)
             {
-
+                return false;
             }
 
             var hashPassword = dtLogin.Rows[0]["PasswordHash"].ToString();

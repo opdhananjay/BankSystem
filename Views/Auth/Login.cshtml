@@ -213,7 +213,8 @@
 
     </div>
 
-    <script>
+    <script type="text/javascript">
+
         document.addEventListener("DOMContentLoaded", function () {
 
             document.getElementById("loginForm")
@@ -239,6 +240,7 @@
             button.textContent = "Signing in...";
 
             try {
+                debugger;
                 const response = await fetch('/Auth/Login', {
                     method: 'POST',
                     headers: {

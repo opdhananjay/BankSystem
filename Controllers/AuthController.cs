@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace AppTwo.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class AuthController : Controller
     {
@@ -29,7 +29,7 @@ namespace AppTwo.Controllers
             return View();
         }
 
-        [HttpPost]
+        [HttpPost("Login")]
         public async Task<IActionResult> Login([FromBody] LoginViewModel mdl)
         {
             if (!ModelState.IsValid)
