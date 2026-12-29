@@ -1,0 +1,249 @@
+﻿@model BankViewEntity;
+
+@{
+    ViewData["Title"] = "Bank Management";
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Bank Management</h3>
+            <p class="text-muted mb-0">Manage registered banks.</p>
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#addBankModal">
+            + Add Bank
+        </button>
+
+    </div>
+
+    <!-- bank List -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+              <h5 class="mb-0">Registered Banks</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Bank ID</th>
+                            <th>Bank Name</th>
+                            <th>Bank Code</th>
+                            <th>Status</th>
+                            <td>Created At</td>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>    
+
+                    <tbody>
+
+                        @if(Model.Banks != null && Model.Banks.Any())
+                        {
+                            foreach(var bank in Model.Banks)
+                            {
+                                <tr>
+                                    <td>@bank.BankId</td>
+                                    <td class="fw-semibold">@bank.BankName</td>
+                                    <td>@bank.BankCode</td>
+                                    <td>
+                                        @if(bank.Status == "Active")
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactive</span>
+                                        }
+                                    </td>
+                                    <td>@bank.CreatedAt.ToString("dd-MM-yyyy")</td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-outline-primary">Edit</button>
+                                    </td>
+                                </tr>
+                            }                           
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    No banks found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </div> 
+
+    </div>
+
+</div>
+
+
+<!-- Add Bank Modal -->
+<div class="modal fade" id="addBankModal" tabindex="-1" aria-labelledby="bankModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title fw-bold" id="bankModalLabel">
+                    Add New Bank
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="addBankForm">
+
+                    <div class="mb-3">
+                      
+                        <label for="bankName" class="form-label" >
+                            Bank Name <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="bankName"
+                            name="bankName"
+                            placeholder="Enter bank name"
+                            maxlength="100"
+                            />
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="bankCode" class="form-label">
+                            Bank Code <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="bankCode"
+                            name="bankCode"
+                            placeholder="Enter unique bank code"
+                            maxlength="20"
+                            required
+                            />
+
+                    </div>
+
+                    <div>
+
+                        <label for="bankStatus" class="form-label">
+                            Status
+                        </label>
+
+                        <select class="form-select"
+                                id="bankStatus"
+                                name="status">
+
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+
+                        </select>
+
+                    </div>
+
+                </form>
+
+                <div id="bankMessage" class="alert d-none mt-2"></div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal" >
+                    Cancel
+                </button>
+
+                <button type="button" class="btn btn-primary" id="saveBankBtn" onclick="saveBank()">
+                    Save Bank
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+        async function saveBank(){
+
+            const form = document.getElementById("addBankForm");
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const payload = {
+                BankName : document.getElementById('bankName').value.trim(),
+                BankCode : document.getElementById('bankCode').value.trim(),
+                Status : document.getElementById('bankStatus').value
+            }
+
+            const saveButton = document.getElementById('saveBankBtn');
+            const message = document.getElementById('bankMessage');
+
+            saveButton.disabled = true;
+            saveButton.textContent = 'Saving...';
+
+            message.className = 'alert d-none';
+
+            const response = await fetch('/Admin/CreateBank',{
+                method:'POST',
+                headers:{
+                    'Content-Type':'application/json'
+                },
+                body:JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if(!response.ok){
+                throw new Error(result.message || 'Unable to save bank')
+            }
+
+            message.className = "alert alert-success mt-2";
+            message.textContent = result.message || "Bank created successfully.";
+        }
+
+
+
+    </script>
+
+}

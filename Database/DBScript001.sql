@@ -100,6 +100,77 @@ END;
 GO
 
 
+CREATE PROCEDURE dbo.sp_SaveUpdateBank(
+	@BankId INT = 0,
+	@BankName NVARCHAR(100),
+	@BankCode NVARCHAR(20),
+	@Status VARCHAR(20)
+)
+AS
+BEGIN
+	
+	SET NOCOUNT ON;
+
+	BEGIN TRY 
+		
+		-- Validate Bank Status 
+		IF @Status NOT IN ('Active','Inactive')
+			THROW 500001,'Invalid bank status',1
+
+		-- INSERT 
+		IF @BankId = 0
+		BEGIN 
+			
+			INSERT INTO Bank
+			(
+				BankName,
+				BankCode,
+				Status
+			)
+			VALUES
+			(
+				@BankName,
+				@BankCode,
+				@Status
+			)
+
+			SELECT 
+				CAST(1 AS BIT) As Success,
+				'Bank saved successfully' AS Message;
+
+		END
+
+		-- UPDATE 
+		ELSE 
+
+		BEGIN 
+			
+			IF NOT EXISTS (
+				SELECT 1 FROM Bank WHERE BankId = @BankId
+			)
+				THROW 500002,'Bank not found',1;
+
+			UPDATE Banks
+			SET 
+				BankName = @BankName,
+				BankCode = @BankCode,
+				Status = @Status
+			WHERE BankId = @BankId;
+
+			SELECT 
+				CAST(1 AS BIT) AS Success,
+				'Bank updated successfully' As Message;
+
+		END 
+		
+	END TRY
+
+	BEGIN CATCH 
+		THROW;
+	END CATCH
+	
+END 
+
 -- Admin 
 -- 123
 

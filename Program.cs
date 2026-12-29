@@ -16,6 +16,8 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 
 builder.Services.AddScoped<PasswordHashService>();
 
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
