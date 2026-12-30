@@ -7,5 +7,7 @@ namespace AppTwo.Data.Interfaces
     public interface IAdminRepository
     {
         Task<DataTable> SaveUpdateBankRepo(CreateBankRequest request);
+        Task<List<EmployeeEntity>> GetEmployeeDetailsRepo();
+        Task<DataTable> SaveEmployeeRepo(EmployeeEntity request);
     }
 }

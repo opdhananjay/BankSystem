@@ -1,5 +1,5 @@
 ﻿using AppTwo.Data.Interfaces;
-using AppTwo.Models;
+using AppTwo.Models.Admin;
 using System.Data.SqlClient;
 
 namespace AppTwo.Data.Repository
@@ -16,7 +16,7 @@ namespace AppTwo.Data.Repository
 
         public async Task<List<BankEntity>> GetBankListRepoAsync()
         {
-            var query = @"SELECT BankId, BankName, BankCode, Status, CreatedAt FROM Banks";
+            var query = @"SELECT BankId, BankName, BankCode, Status, CreatedAt FROM Banks WHERE Status = 'Active'";
 
             List<BankEntity> banks = new List<BankEntity>();
 

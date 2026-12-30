@@ -1,5 +1,5 @@
 ﻿using AppTwo.Data.Interfaces;
-using AppTwo.Models;
+using AppTwo.Models.Admin;
 
 namespace AppTwo.Services.Interfaces
 {

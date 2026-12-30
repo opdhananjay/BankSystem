@@ -1,4 +1,4 @@
-﻿namespace AppTwo.Models
+﻿namespace AppTwo.Models.Admin
 {
     public class BankViewEntity
     {

@@ -1,4 +1,4 @@
-﻿using AppTwo.Models;
+﻿using AppTwo.Models.Admin;
 
 namespace AppTwo.Data.Interfaces
 {

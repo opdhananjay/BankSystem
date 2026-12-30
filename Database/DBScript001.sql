@@ -99,8 +99,7 @@ BEGIN
 END;
 GO
 
-
-CREATE PROCEDURE dbo.sp_SaveUpdateBank(
+CREATE OR ALTER PROCEDURE dbo.sp_SaveUpdateBank(
 	@BankId INT = 0,
 	@BankName NVARCHAR(100),
 	@BankCode NVARCHAR(20),
@@ -121,7 +120,7 @@ BEGIN
 		IF @BankId = 0
 		BEGIN 
 			
-			INSERT INTO Bank
+			INSERT INTO Banks
 			(
 				BankName,
 				BankCode,
@@ -146,7 +145,7 @@ BEGIN
 		BEGIN 
 			
 			IF NOT EXISTS (
-				SELECT 1 FROM Bank WHERE BankId = @BankId
+				SELECT 1 FROM Banks WHERE BankId = @BankId
 			)
 				THROW 500002,'Bank not found',1;
 
@@ -176,6 +175,7 @@ END
 
 
 SELECT * FROM Users
+SELECT * FROM Employees;
 
 
 
@@ -183,8 +183,111 @@ SELECT * FROM Roles
 
 SELECT * FROM INFORMATION_SCHEMA.TABLES
 
+use BankingSystemDB;
+
+SELECT * FROM sys.procedures;
+
+EXEC sp_SaveUpdateBank @BankId = 0,
+					   @BankName = 'Bank 1',
+					   @BankCode = 'BANK001',
+					   @Status = 'Active';
+
+
+
+EXEC  sp_rename 'Employees.empoyeeNumber','EmployeeNumber','COLUMN';
 
 
 
 
+-- Get Employees 
 
+CREATE OR ALTER PROCEDURE dbo.sp_GetEmployees
+AS
+BEGIN
+	
+	SET NOCOUNT ON;
+
+	SELECT 
+		e.EmployeeID,
+		e.EmployeeNumber,
+		e.FullName,
+		e.Email,
+		e.Mobile,
+		e.BankId,
+		b.BankName,
+		e.Status,
+		e.CreatedAt
+	FROM Employees e
+	INNER JOIN Banks b
+	ON e.BankId = e.BankId
+	ORDER BY e.CreatedAt DESC
+
+END 
+
+EXEC dbo.sp_GetEmployees
+
+
+use Bank
+
+use BankingSystemDB
+
+SELECT name from sys.procedures
+
+
+CREATE OR ALTER PROCEDURE dbo.sp_RegisterEmployee(
+	@FullName NVARCHAR(50),
+	@Email VARCHAR(50),
+	@Mobile VARCHAR(50),
+	@BankId INT,
+	@Username VARCHAR(50),
+	@PasswordHash NVARCHAR(50)
+)
+AS
+BEGIN 
+	
+	SET NOCOUNT ON;
+	SET XACT_ABORT ON;
+
+	BEGIN TRY
+		
+		BEGIN TRANSACTION 
+			
+			-- 1. Validate Selected Bank 
+			IF NOT EXISTS (
+				SELECT 1 FROM Banks WHERE BankId = @BankId 
+									  AND Status = 'Active'
+			)
+			BEGIN
+				THROW 50001,'Selected bank is unavailable',1 ;
+			END
+
+			-- 2. Get Employee role 
+			DECLARE @EmployeeRoleId INT;
+
+			SELECT @EmployeeRoleId = RoleId 
+			FROM Roles WHERE RoleName = 'Employee';
+
+			IF @EmployeeRoleId IS NULL
+			BEGIN
+				THROW 500002,'Employee role does not exists',1;
+			END
+
+			-- 3. Generate Employee Number
+			DECLARE @NextNumber BIGINT = 'EMP' + RIGHT('000000' + CAST(@NextNumber AS VARCHAR(20)),6);
+
+			-- 4. Insert into Employee Profile 
+
+
+
+		COMMIT TRANSACTION
+
+
+	END TRY 
+
+	BEGIN CATCH 
+
+		
+
+	END CATCH 
+	
+END 

@@ -1,4 +1,5 @@
 ﻿using AppTwo.Models;
+using AppTwo.Models.Admin;
 using AppTwo.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
