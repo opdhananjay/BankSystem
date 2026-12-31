@@ -7,11 +7,12 @@ namespace AppTwo.Services.Services
 {
     public class AdminService: IAdminService
     {
-        private readonly IAdminRepository _adminRepository;  
-
+        private readonly IAdminRepository _adminRepository;
+        
         public AdminService(IAdminRepository adminRepository)
         {
             _adminRepository = adminRepository;
+      
         }
 
         public async Task<CreateBankResponse> SaveUpdateBankService(CreateBankRequest request)
@@ -57,8 +58,8 @@ namespace AppTwo.Services.Services
             { 
                 Success = Convert.ToBoolean(row["Success"]),
                 Message = Convert.ToString(row["Message"]),
-                EmployeeId = Convert.ToString(row["EmployeeId"]),
-                EmployeeNumber = Convert.ToString(row["EmployeeNumber"])
+                EmployeeId = request.Gaction == "N" ? Convert.ToString(row["EmployeeId"]):"",
+                EmployeeNumber = request.Gaction == "N" ? Convert.ToString(row["EmployeeNumber"]):""
             };
         }
     }

@@ -1,5 +1,6 @@
 ﻿using AppTwo.Data.Interfaces;
 using AppTwo.Models.Admin;
+using AppTwo.Services.Services;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -8,9 +9,11 @@ namespace AppTwo.Data.Repository
     public class AdminRepository: IAdminRepository
     {
         private readonly string _connectionString;
-        public AdminRepository(IConfiguration configuration)
+        private readonly PasswordHashService _passwordHashService;
+        public AdminRepository(IConfiguration configuration,PasswordHashService passwordHashService)
         {
             _connectionString = configuration.GetConnectionString("DefaultConnection");
+            _passwordHashService = passwordHashService;
         }
 
         public async Task<DataTable> SaveUpdateBankRepo(CreateBankRequest request)
@@ -63,7 +66,8 @@ namespace AppTwo.Data.Repository
                                 Status = Convert.ToString(reader["Status"]),
                                 BankId = Convert.ToInt32(reader["BankId"]),
                                 CreatedAt = Convert.ToDateTime(reader["CreatedAt"]),
-                                BankName = Convert.ToString(reader["BankName"])
+                                BankName = Convert.ToString(reader["BankName"]),
+                                UserName = Convert.ToString(reader["UserName"])
                             };
 
                             list.Add(obj);
@@ -81,17 +85,48 @@ namespace AppTwo.Data.Repository
             {
                 await connection.OpenAsync();
 
-                using(SqlCommand cmd = new SqlCommand("", connection))
+                if(request.Gaction == "N")
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    using(SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    using (SqlCommand cmd = new SqlCommand("sp_RegisterEmployee", connection))
                     {
-                        DataTable dataTable = new DataTable();
-                        adapter.Fill(dataTable);
-                        return dataTable;
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@FullName", request.FullName);
+                        cmd.Parameters.AddWithValue("@Email", request.Email);
+                        cmd.Parameters.AddWithValue("@Mobile", request.Mobile);
+                        cmd.Parameters.AddWithValue("@BankId", request.BankId);
+                        cmd.Parameters.AddWithValue("@Username", request.UserName);
+                        cmd.Parameters.AddWithValue("@PasswordHash", _passwordHashService.HashPassword(request.Password));
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            DataTable dataTable = new DataTable();
+                            adapter.Fill(dataTable);
+                            return dataTable;
+                        }
                     }
                 }
+                else
+                {
+                    using (SqlCommand cmd = new SqlCommand("sp_UpdateEmployee", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@FullName", request.FullName);
+                        cmd.Parameters.AddWithValue("@Email", request.Email);
+                        cmd.Parameters.AddWithValue("@Mobile", request.Mobile);
+                        cmd.Parameters.AddWithValue("@BankId", request.BankId);
+                        cmd.Parameters.AddWithValue("@Username", request.UserName);
+                        cmd.Parameters.AddWithValue("@EmployeeId", request.EmployeeId);
+                        cmd.Parameters.AddWithValue("@Status", request.Status);
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            DataTable dataTable = new DataTable();
+                            adapter.Fill(dataTable);
+                            return dataTable;
+                        }
+                    }
+                }
+                
             }
         }
     }

@@ -12,7 +12,7 @@
             <p class="text-muted mb-0" >Manage registred employees.</p>
         </div>
 
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal" onclick="resetForm('N')">
             Add Employee 
         </button>
 
@@ -36,9 +36,14 @@
                         <tr>
                             
                             <th>Employee Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
                             <th>Bank</th>
                             <th>Status</th>
                             <th>Action</th>
+
+                            
 
                         </tr>
 
@@ -50,12 +55,18 @@
                         {
                             foreach(var emp in Model.Employees)
                             {
-                                <tr>
-                                    <td>@emp.FullName</td>
-                                    <td>@emp.BankName</td>
-                                    <td>@emp.Status</td>
+                                <tr id="@emp.EmployeeId">
+                                    <td class="fullName" >@emp.FullName</td>
+
+                                    <td class="userName">@emp.UserName</td>
+                                    <td class="email">@emp.Email</td>
+                                    <td class="mobile">@emp.Mobile</td>
+                                    @* <td class="bankId">@emp.BankId</td> *@
+
+                                    <td class="bankName" >@emp.BankName</td>
+                                    <td class="status"  >@emp.Status</td>
                                     <td>
-                                        <button type="button" class="btn btn-secondary" >Edit</button>
+                                        <button onclick="editEmployee(@emp.EmployeeId)" type="button" class="btn btn-secondary">Edit</button>
                                     </td>
                                 </tr>
                             }
@@ -200,7 +211,7 @@
 
                     </div>
 
-                    <div class="mb-3">
+                    <div class="mb-3" id="passwordSectionId">
 
                         <label for="password" class="form-label">
                             Password <span class="text-danger">*</span>
@@ -213,6 +224,8 @@
                                required />
 
                     </div>
+
+                    <input type="hidden" id="employeeId" value="" />
 
                 </form>
 
@@ -242,6 +255,8 @@
 
 <script type="text/javascript">
 
+    var gaction = "N";
+
     document.addEventListener('DOMContentLoaded',function(){
 
 
@@ -249,12 +264,12 @@
     });
 
     async function saveEmployee(){
-
+       
         const form = document.getElementById('addEmployeeForm');
 
-        if(!form.reportValidity()){
-             return;
-        }
+        if(gaction == "N" && !form.reportValidity()){
+            return;
+        }        
 
         const payload = {
             FullName: document.getElementById('fullName').value.trim(),
@@ -262,16 +277,25 @@
             Mobile: document.getElementById('mobile').value.trim(),
             BankId: Number(document.getElementById('bank').value),
             UserName: document.getElementById('username').value.trim(),
-            Password: document.getElementById('password').value,
-            Status:document.getElementById('status').value
+            Password: gaction == "N" ?  document.getElementById('password').value:"",
+            Status:document.getElementById('status').value,
+            Gaction:gaction,
+            EmployeeId: gaction == "E" ? document.getElementById('employeeId').value.trim():null
         };
 
         const saveButton = document.getElementById('saveEmployeeBtn');
         const message = document.getElementById('AlertMessage');
 
         saveButton.disabled = true;
-        saveButton.textContent = 'creating...';
         message.className = 'alert d-none';
+
+        if(gaction == "E"){
+           saveButton.textContent = 'modifying...';
+        }
+        else{
+           saveButton.textContent = 'creating...';
+        }
+       
 
         try{
 
@@ -283,10 +307,10 @@
                 body:JSON.stringify(payload)
             });
 
-            const result = response.json();
-
+            const result = await response.json();
+            debugger;
             if(!response.ok){
-                throw new Error(result.message || 'Unable to save bank')
+                throw new Error(result.message || '')
             }
 
             message.className = 'alert alert-success mt-2';
@@ -304,7 +328,7 @@
             }, 1000);
         }
         catch (error) {
-
+            debugger;
             message.className = 'alert alert-danger mt-2';
             message.textContent = error.message;
 
@@ -316,6 +340,61 @@
 
         }
 
+    }
+
+
+    async function editEmployee(employeeId){
+        gaction = "E";
+        resetForm(gaction);
+
+        const $row = document.getElementById(employeeId);
+
+        const fullName = $row.querySelector('.fullName').innerText;
+        const email = $row.querySelector('.email').innerText;
+        const mobile = $row.querySelector('.mobile').innerText;
+        const bankId = $row.querySelector('.bankId').innerText;
+        const status = $row.querySelector('.status').innerText;
+        const userName = $row.querySelector('.userName').innerText;
+
+        // Fill Bank Modal 
+        document.getElementById('fullName').value = fullName;
+        document.getElementById('email').value = email;
+        document.getElementById('mobile').value = mobile;
+        document.getElementById('bank').value = bankId;
+        document.getElementById('status').value = status;
+        document.getElementById('username').value = userName;
+        
+        document.getElementById('employeeId').value = employeeId;
+
+        const passwordSectionId = document.getElementById('passwordSectionId');
+        passwordSectionId.className = 'd-none';
+
+        const saveEmployeeBtn = document.getElementById('saveEmployeeBtn');
+        saveEmployeeBtn.textContent = 'Update';
+
+
+        // Open modal
+        var modalElement = document.getElementById('addEmployeeModal');
+        var modal = new bootstrap.Modal(modalElement);
+        modal.show();
+
+    }
+
+
+    function resetForm(gaction){
+        if(gaction == "N"){
+            const passwordSectionId = document.getElementById('passwordSectionId');
+            passwordSectionId.className = 'd-block';
+            document.getElementById('employeeId').value = "";
+        }
+
+        document.getElementById('fullName').value = "";
+        document.getElementById('fullName').value = "";
+        document.getElementById('email').value = "";
+        document.getElementById('mobile').value = "";
+        document.getElementById('bank').value = "";
+        document.getElementById('status').value = "";
+        document.getElementById('username').value = "";
     }
 
 </script>
