@@ -6,9 +6,11 @@ namespace AppTwo.Services.Interfaces
     public class BankService : IBankService
     {
         private readonly IBankRepository _bankRepository;
-        public BankService(IBankRepository bankRepository)
+        private readonly IAdminRepository _adminRepository;
+        public BankService(IBankRepository bankRepository, IAdminRepository adminRepository)
         {
             _bankRepository = bankRepository;
+            _adminRepository = adminRepository;
         }
 
         public async Task<List<BankEntity>> GetBankListServiceAsync()

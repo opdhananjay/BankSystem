@@ -2678,3 +2678,113 @@
 2026-12-31 18:00:29.703 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 1.6283ms
 2026-12-31 18:00:29.714 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
 2026-12-31 18:00:29.726 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 12.3538ms
+2026-12-31 18:56:01.644 +05:30 [INF] User profile is available. Using 'C:\Users\AIPL\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-31 18:56:01.943 +05:30 [INF] Now listening on: https://localhost:7277
+2026-12-31 18:56:01.944 +05:30 [INF] Now listening on: http://localhost:5098
+2026-12-31 18:56:02.216 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-31 18:56:02.218 +05:30 [INF] Hosting environment: Development
+2026-12-31 18:56:02.219 +05:30 [INF] Content root path: D:\workspace\Project Testing\App002\AppTwo\
+2026-12-31 18:56:03.140 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/ - -
+2026-12-31 18:56:03.567 +05:30 [INF] Executing endpoint 'AppTwo.Controllers.AuthController.Login (AppTwo)'
+2026-12-31 18:56:03.686 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller AppTwo.Controllers.AuthController (AppTwo).
+2026-12-31 18:56:03.783 +05:30 [INF] Executing ViewResult, running view Login.
+2026-12-31 18:56:03.956 +05:30 [INF] Executed ViewResult - view Login executed in 167.8527ms.
+2026-12-31 18:56:03.972 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:56:03.987 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:56:04.032 +05:30 [INF] Executed action AppTwo.Controllers.AuthController.Login (AppTwo) in 325.6328ms
+2026-12-31 18:56:04.040 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 50.6789ms
+2026-12-31 18:56:04.049 +05:30 [INF] Executed endpoint 'AppTwo.Controllers.AuthController.Login (AppTwo)'
+2026-12-31 18:56:04.116 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/ - - - 200 - text/html;+charset=utf-8 985.6224ms
+2026-12-31 18:56:04.454 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 481.9654ms
+2026-12-31 18:56:07.348 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7277/Auth/Login application/json 37
+2026-12-31 18:56:07.364 +05:30 [INF] Executing endpoint 'AppTwo.Controllers.AuthController.Login (AppTwo)'
+2026-12-31 18:56:07.400 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(AppTwo.Models.Auth.LoginViewModel) on controller AppTwo.Controllers.AuthController (AppTwo).
+2026-12-31 18:56:10.843 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`3[[System.Boolean, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-31 18:56:10.866 +05:30 [INF] Executed action AppTwo.Controllers.AuthController.Login (AppTwo) in 3461.1147ms
+2026-12-31 18:56:10.884 +05:30 [INF] Executed endpoint 'AppTwo.Controllers.AuthController.Login (AppTwo)'
+2026-12-31 18:56:10.926 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7277/Auth/Login application/json 37 - 200 - application/json;+charset=utf-8 3578.5140ms
+2026-12-31 18:56:10.940 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/Admin/Dashboard - -
+2026-12-31 18:56:10.954 +05:30 [INF] Executing endpoint 'AppTwo.Controllers.AdminController.Dashboard (AppTwo)'
+2026-12-31 18:56:10.967 +05:30 [INF] Route matched with {action = "Dashboard", controller = "Admin"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Dashboard() on controller AppTwo.Controllers.AdminController (AppTwo).
+2026-12-31 18:56:10.975 +05:30 [INF] Executing ViewResult, running view Dashboard.
+2026-12-31 18:56:11.056 +05:30 [INF] Executed ViewResult - view Dashboard executed in 82.9454ms.
+2026-12-31 18:56:11.062 +05:30 [INF] Executed action AppTwo.Controllers.AdminController.Dashboard (AppTwo) in 89.297ms
+2026-12-31 18:56:11.070 +05:30 [INF] Executed endpoint 'AppTwo.Controllers.AdminController.Dashboard (AppTwo)'
+2026-12-31 18:56:11.076 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/Admin/Dashboard - - - 200 - text/html;+charset=utf-8 135.2906ms
+2026-12-31 18:56:11.098 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:56:11.098 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:56:11.104 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 6.0147ms
+2026-12-31 18:56:11.132 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 33.3594ms
+2026-12-31 18:56:25.432 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:56:25.434 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 2.0715ms
+2026-12-31 18:56:28.813 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:56:28.841 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 28.2420ms
+2026-12-31 18:57:18.217 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/Admin/Employees - -
+2026-12-31 18:57:18.236 +05:30 [INF] Executing endpoint 'AppTwo.Controllers.AdminController.Employees (AppTwo)'
+2026-12-31 18:57:18.248 +05:30 [INF] Route matched with {action = "Employees", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Employees() on controller AppTwo.Controllers.AdminController (AppTwo).
+2026-12-31 18:57:18.484 +05:30 [INF] Executing ViewResult, running view Employees.
+2026-12-31 18:57:18.528 +05:30 [INF] Executed ViewResult - view Employees executed in 47.1774ms.
+2026-12-31 18:57:18.597 +05:30 [INF] Executed action AppTwo.Controllers.AdminController.Employees (AppTwo) in 345.2352ms
+2026-12-31 18:57:18.586 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:57:18.586 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:57:18.607 +05:30 [INF] Executed endpoint 'AppTwo.Controllers.AdminController.Employees (AppTwo)'
+2026-12-31 18:57:18.694 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/Admin/Employees - - - 200 - text/html;+charset=utf-8 476.2281ms
+2026-12-31 18:57:18.608 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 21.9636ms
+2026-12-31 18:57:18.724 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 138.0909ms
+2026-12-31 18:57:18.815 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:57:18.820 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 5.0467ms
+2026-12-31 18:57:18.988 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:57:19.001 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 13.2820ms
+2026-12-31 18:57:24.011 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/.well-known/appspecific/com.chrome.devtools.json - -
+2026-12-31 18:57:24.079 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/.well-known/appspecific/com.chrome.devtools.json - - - 404 0 - 67.4670ms
+2026-12-31 18:57:24.249 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - -
+2026-12-31 18:57:24.352 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css.map - -
+2026-12-31 18:57:24.449 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map'
+2026-12-31 18:57:24.470 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - - - 200 327261 text/plain 221.1043ms
+2026-12-31 18:57:24.536 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/css/bootstrap.min.css.map'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map'
+2026-12-31 18:57:24.706 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css.map - - - 200 449111 text/plain 354.2842ms
+2026-12-31 18:59:07.600 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/Admin/Employees - -
+2026-12-31 18:59:07.646 +05:30 [INF] Executing endpoint 'AppTwo.Controllers.AdminController.Employees (AppTwo)'
+2026-12-31 18:59:07.662 +05:30 [INF] Route matched with {action = "Employees", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Employees() on controller AppTwo.Controllers.AdminController (AppTwo).
+2026-12-31 18:59:07.718 +05:30 [INF] Executing ViewResult, running view Employees.
+2026-12-31 18:59:07.750 +05:30 [INF] Executed ViewResult - view Employees executed in 34.8402ms.
+2026-12-31 18:59:07.761 +05:30 [INF] Executed action AppTwo.Controllers.AdminController.Employees (AppTwo) in 96.1067ms
+2026-12-31 18:59:07.777 +05:30 [INF] Executed endpoint 'AppTwo.Controllers.AdminController.Employees (AppTwo)'
+2026-12-31 18:59:07.779 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/Admin/Employees - - - 200 - text/html;+charset=utf-8 178.9537ms
+2026-12-31 18:59:07.990 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css - -
+2026-12-31 18:59:07.991 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/css/site.css?v=AKvNjO3dCPPS0eSU1Ez8T2wI280i08yGycV9ndytL-c - -
+2026-12-31 18:59:07.991 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/AppTwo.styles.css?v=yjocy6B6beJGsTjdCAKmYhKlgRIBilgjVKdrND9SBSM - -
+2026-12-31 18:59:08.010 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\css\site.css'
+2026-12-31 18:59:08.018 +05:30 [INF] Sending file. Request path: '/AppTwo.styles.css'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\obj\Debug\net6.0\scopedcss\bundle\AppTwo.styles.css'
+2026-12-31 18:59:08.033 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/AppTwo.styles.css?v=yjocy6B6beJGsTjdCAKmYhKlgRIBilgjVKdrND9SBSM - - - 200 4513 text/css 41.6531ms
+2026-12-31 18:59:08.026 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/css/site.css?v=AKvNjO3dCPPS0eSU1Ez8T2wI280i08yGycV9ndytL-c - - - 200 194 text/css 35.2870ms
+2026-12-31 18:59:08.052 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/jquery/dist/jquery.min.js - -
+2026-12-31 18:59:08.020 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/css/bootstrap.min.css'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css'
+2026-12-31 18:59:08.063 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css - - - 200 162720 text/css 72.9425ms
+2026-12-31 18:59:08.058 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js - -
+2026-12-31 18:59:08.083 +05:30 [INF] Sending file. Request path: '/lib/jquery/dist/jquery.min.js'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\jquery\dist\jquery.min.js'
+2026-12-31 18:59:08.087 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/js/site.js?v=4q1jwFhaPaZgr8WAUSrux6hAuh0XDg9kPS3xIVq36I0 - -
+2026-12-31 18:59:08.094 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js'
+2026-12-31 18:59:08.120 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\js\site.js'
+2026-12-31 18:59:08.097 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/jquery/dist/jquery.min.js - - - 200 89476 application/javascript 46.0325ms
+2026-12-31 18:59:08.131 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:59:08.133 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js - - - 200 78468 application/javascript 75.1509ms
+2026-12-31 18:59:08.144 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/js/site.js?v=4q1jwFhaPaZgr8WAUSrux6hAuh0XDg9kPS3xIVq36I0 - - - 200 230 application/javascript 56.2064ms
+2026-12-31 18:59:08.153 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 22.7892ms
+2026-12-31 18:59:08.164 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:59:08.260 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 96.1310ms
+2026-12-31 18:59:08.845 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/favicon.ico - -
+2026-12-31 18:59:08.850 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\favicon.ico'
+2026-12-31 18:59:08.852 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/favicon.ico - - - 200 5430 image/x-icon 6.6041ms
+2026-12-31 18:59:11.001 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/.well-known/appspecific/com.chrome.devtools.json - -
+2026-12-31 18:59:11.099 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - -
+2026-12-31 18:59:11.144 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/.well-known/appspecific/com.chrome.devtools.json - - - 404 0 - 142.4226ms
+2026-12-31 18:59:11.151 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css.map - -
+2026-12-31 18:59:11.232 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map'
+2026-12-31 18:59:11.236 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - - - 200 327261 text/plain 136.4913ms
+2026-12-31 18:59:11.366 +05:30 [INF] Sending file. Request path: '/lib/bootstrap/dist/css/bootstrap.min.css.map'. Physical path: 'D:\workspace\Project Testing\App002\AppTwo\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map'
+2026-12-31 18:59:11.389 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/lib/bootstrap/dist/css/bootstrap.min.css.map - - - 200 449111 text/plain 238.4422ms
+2026-12-31 18:59:14.929 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - -
+2026-12-31 18:59:14.931 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_framework/aspnetcore-browser-refresh.js - - - 200 12344 application/javascript;+charset=utf-8 2.1978ms
+2026-12-31 18:59:15.215 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7277/_vs/browserLink - -
+2026-12-31 18:59:15.226 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7277/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 10.5548ms

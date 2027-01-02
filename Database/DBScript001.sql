@@ -456,3 +456,38 @@ BEGIN
 
 END;
 
+
+-- Customers Section 
+
+SELECT * FROM Customers;
+
+
+-- Procedure For Get Customers 
+
+CREATE OR ALTER PROCEDURE dbo.sp_GetCustomers
+AS
+BEGIN 
+	
+	SET NOCOUNT ON;
+
+	SELECT
+		C.CustomerId,
+		C.CustomerNumber,
+		C.FullName,
+		C.Email,
+		C.Mobile,
+		C.Address,
+		C.Status,
+		C.CreatedAt,
+		U.Username
+	FROM Customers C
+	INNER JOIN Users U ON U.CustomerId = C.CustomerId
+	ORDER BY C.CreatedAt DESC;
+
+END 
+
+
+EXEC sp_GetCustomers;
+
+
+

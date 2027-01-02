@@ -51,6 +51,24 @@ namespace AppTwo.Controllers
             return Ok(response);
         }
 
+        public async Task<IActionResult> Customers()
+        {
+            var model = new CustomerViewEntity();
+            model.Customers = await _adminService.GetCustomerServiceAsync();
+            return View(model);
+        }
+
+        public async Task<IActionResult> CreateCustomer([FromBody] CustomerEntity customerEntity)
+        {
+
+            return Ok();
+        }
+
+
+
+
+
+
 
     }
 }

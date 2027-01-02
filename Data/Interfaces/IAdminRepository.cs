@@ -9,5 +9,6 @@ namespace AppTwo.Data.Interfaces
         Task<DataTable> SaveUpdateBankRepo(CreateBankRequest request);
         Task<List<EmployeeEntity>> GetEmployeeDetailsRepo();
         Task<DataTable> SaveEmployeeRepo(EmployeeEntity request);
+        Task<List<CustomerEntity>> GetCustomersAsync();
     }
 }

@@ -15,7 +15,6 @@ namespace AppTwo.Data.Repository
             _connectionString = configuration.GetConnectionString("DefaultConnection");
             _passwordHashService = passwordHashService;
         }
-
         public async Task<DataTable> SaveUpdateBankRepo(CreateBankRequest request)
         {
             using(SqlConnection connection = new SqlConnection(_connectionString))
@@ -39,7 +38,6 @@ namespace AppTwo.Data.Repository
                 }
             }
         }
-
         public async Task<List<EmployeeEntity>> GetEmployeeDetailsRepo()
         {
             List<EmployeeEntity> list = new List<EmployeeEntity>();
@@ -78,7 +76,6 @@ namespace AppTwo.Data.Repository
 
             return list;
         }
-
         public async Task<DataTable> SaveEmployeeRepo(EmployeeEntity request)
         {
             using(SqlConnection connection = new SqlConnection(_connectionString))
@@ -129,5 +126,61 @@ namespace AppTwo.Data.Repository
                 
             }
         }
+        public async Task<List<CustomerEntity>> GetCustomersAsync()
+        {
+            List<CustomerEntity> list = new List<CustomerEntity>();
+
+            using(SqlConnection con = new SqlConnection(_connectionString))
+            {
+                await con.OpenAsync();
+
+                using(SqlCommand cmd = new SqlCommand("sp_GetCustomers",con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    using(SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while(await reader.ReadAsync())
+                        {
+                            var obj = new CustomerEntity
+                            {
+                                CustomerId = reader.GetInt32(reader.GetOrdinal("CustomerId")),
+                                CustomerNumber = reader.GetString(reader.GetOrdinal("CustomerNumber")),
+                                FullName = reader.GetString(reader.GetOrdinal("FullName")),
+                                Email = reader.GetString(reader.GetOrdinal("Email")),
+                                Mobile = reader.GetString(reader.GetOrdinal("Mobile")),
+                                Status = reader.GetString(reader.GetOrdinal("Status")),
+                                Address = reader.GetString(reader.GetOrdinal("Address")),
+                                CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt")),
+                                UserName = reader.GetString(reader.GetOrdinal("Username"))
+                            };
+
+                            list.Add(obj);
+                        }
+                    }
+                }
+            }
+
+            return list;
+        }
+
+        public async Task<DataTable> CreateUpdateCustomer(CustomerEntity model)
+        {
+            using(SqlConnection con = new SqlConnection(_connectionString))
+            {
+                await con.OpenAsync();
+
+                using(SqlCommand cmd = new SqlCommand("sp_SaveUpdateCustomer", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Gaction", model.Gaction); 
+                    
+
+
+                }
+                
+            }
+        }
+
     }
 }

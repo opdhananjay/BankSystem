@@ -8,5 +8,6 @@ namespace AppTwo.Services.Interfaces
         Task<CreateBankResponse> SaveUpdateBankService(CreateBankRequest request);
         Task<List<EmployeeEntity>> GetEmployees();
         Task<CreateEmployeeResponse> SaveEmployeeService(EmployeeEntity request);
+        Task<List<CustomerEntity>> GetCustomerServiceAsync();
     }
 }

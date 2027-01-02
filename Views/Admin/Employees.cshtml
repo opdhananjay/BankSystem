@@ -13,7 +13,7 @@
         </div>
 
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal" onclick="resetForm('N')">
-            Add Employee 
+            Add Employee
         </button>
 
     </div>
@@ -316,30 +316,29 @@
             message.className = 'alert alert-success mt-2';
             message.textContent = result.message || '';
 
-            setTimeout(() => {
+            if(gaction == "E"){
 
-                const modalElement = document.getElementById('addEmployeeModal');
-                const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-
-                modal.hide();
-
-                window.location.reload();
-
-            }, 1000);
+            }
+            else{
+                resetForm("N");
+            }
+            
+            // setTimeout(() => {
+            //     const modalElement = document.getElementById('addEmployeeModal');
+            //     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            //     modal.hide();
+            //     window.location.reload();
+            // }, 1000);
         }
         catch (error) {
             debugger;
             message.className = 'alert alert-danger mt-2';
             message.textContent = error.message;
-
         }
         finally {
-
             saveButton.disabled = false;
             saveButton.textContent = 'Create Employee';
-
         }
-
     }
 
 
